@@ -1,0 +1,154 @@
+DIALHOT  HotKeys for The Major BBS v10                   Install Guide  v3.0.1
+==============================================================================
+By Marc (Dialsoft) and Claude (Anthropic AI).
+Based on DialSoft HotKeys 1.0 to 2.6 by Richard Iglar.
+
+One key types a whole command.  You give Ctrl-C, Ctrl-D and 13 more control
+keys a command for everyone, such as Ctrl-T for the TOP menu.  Callers give
+Shift+1 to Shift+0 commands of their own.  More keys cancel, show again and
+color what is being typed.
+
+WHAT YOU NEED
+- The Major BBS v10 (default folder C:\BBSV10) on Windows 7 or newer.
+- Nothing else.  DIALHOT needs no key or code and has no trial period.
+  Setup adds one entry to Windows Settings > Apps, so you can uninstall it
+  there.
+
+OPTION A: INSTALLER (easiest)
+1. Shut the BBS down completely.
+2. Double-click DIALHOT-v3.0.1-Setup.exe.
+   Windows may say "Windows protected your PC" because the file is new
+   and unsigned: click "More info", then "Run anyway".
+3. Check the folder (C:\BBSV10) and click Install.  The installer will
+   not continue while the BBS is running.
+4. Add the menu page (below) and start the BBS.
+
+OPTION B: ZIP
+1. Shut the BBS down completely.
+2. Unzip DIALHOT-v3.0.1.zip into C:\BBSV10, keeping folders.
+3. Add the menu page (below) and start the BBS.
+
+WHAT GETS INSTALLED
+In C:\BBSV10 (the BBS only looks for modules here):
+    DIALHOT.DLL    the module
+    DIALHOT.MDF    module definition
+    DIALHOT.MSG    options and texts (the BBS builds DIALHOT.MCV from it)
+In C:\BBSV10\DIALHOT (everything else):
+    DIALHOT.TXT    this guide          DIALHOT.RLN   release notes
+    DIALMRG.EXE    keeps your MSG edits when you upgrade
+    DIALUNIN.EXE   uninstaller (installer version only)
+Created by DIALHOT:
+    DIALHOT.CFG    settings and control keys from the Sysop screens
+    DIALHOTU.DAT   personal HotKeys (Btrieve, one record per User-ID)
+
+ADD IT TO THE MENU TREE (required)
+In the Menu Tree editor add a module page for "DIALHOT HotKeys", for example
+in your Main menu.  The BBS only loads a module while a menu page uses it.
+HotKeys then work everywhere, not only on that page.  If DIALHOT is missing
+from the offline Menu Tree editor's pick list, add the page with Menu
+Magician while the BBS is running.
+
+CHECK IT LOADED
+After adding the page, restart the BBS.  In the audit trail look for:
+    DIALHOT LOADED               every start
+If you see DIALHOT OLD DIALHOT.MSG instead, the DIALHOT.MSG in C:\BBSV10 is
+not the one from this release: install it again.  DIALHOT switches itself
+off rather than risk the BBS.
+
+KEYS
+    Ctrl-Z                 list of all keys (types /HOTKEYS)
+    Ctrl-C D E G K N O P
+      Q T U V W X Y        what the Sysop sets.  At first: C teleconference,
+                           T TOP menu, W who's online, X exit the system.
+    Shift+1 to Shift+0     what the caller sets.  Only as the first key on
+                           a line; later on a line they are ! @ # and so on.
+    Esc or Ctrl-A          cancel the line
+    Ctrl-R                 show the line again (at menus)
+    Ctrl-L                 clear the screen
+    Ctrl-F or Tab, Ctrl-B  next text color, next background color
+    `                      back one text color, while a color name shows
+    Ctrl-S                 pause (the BBS does this itself)
+Terminal programs may keep some keys for themselves.  If a key does nothing,
+look in the settings of the terminal program first.
+
+COMMANDS
+    /HOTKEYS  list of keys         /HOTLIST  the caller's own keys
+    /HOTOFF   off until logoff     /HOTON    on again
+You can give all four other names on the settings screen.
+
+THE HOTKEYS PAGE
+Callers:  P set Shift+1 to Shift+0     L list them    H which keys do what
+          A about                      X exit
+Sysops (key CFGKEY, default SYSOP) also:
+          K control keys               S settings
+In a personal command ~ stands for ENTER.  "/GO MAIL~" is sent at once;
+"/P SYSOP" waits so the caller can go on typing.
+A control key whose description starts with @ is shown only to users with
+the "Key to see hidden".  It still works for everyone who presses it, so
+use the page's own key to protect the page itself.
+
+WHERE HOTKEYS WORK
+At every menu, and in modules that read whole lines, such as messages and
+teleconference.  They pause by themselves in full screen editors and games,
+which read every key, and where global commands are switched off.  They
+come back within a second after that.  While the BBS hides what a caller
+types from the Sysop's monitor, DIALHOT does not act or remember anything.
+
+SETTINGS
+The settings screen (S) is in effect at once and saved in DIALHOT.CFG.  The
+same options are in DIALHOT.MSG (CNF).  "Let the sysop screen override
+these" = NO there makes only DIALHOT.MSG count; control keys always come
+from the K screen.
+
+    Control key HotKeys     on/off for the 15 control keys
+    Personal HotKeys        on/off for Shift+1 to Shift+0
+    Colored typing          on/off for Ctrl-F, Tab and Ctrl-B
+    Line editing keys       on/off for Esc, Ctrl-A, Ctrl-R, Ctrl-L
+    Mention at logon        one line about HotKeys at logon
+    Where they work         ALL, or only at MENUS
+    Show typed command      AUTO; choose NO if commands show up twice, YES
+                            if they do not show up
+    8-bit characters        7BIT (what the BBS does by itself), KEEP, DROP
+    Wait (seconds)          0 to 60 between two personal HotKeys (2), so
+                            nobody floods others by leaning on a key
+    Lines per HotKey        1 to 10 (4)
+    Ctrl-R outside menus    NO.  With YES it can show text that a module
+                            hides while it is typed, such as a password.
+    Keys                    who may use HotKeys, personal HotKeys and
+                            colors, and who sees hidden keys (NONE = all)
+    Commands                names of the four commands
+    Commands blocked        words no personal HotKey line may start with,
+                            for example /P
+
+TEXT VARIABLES
+For menus and text blocks:  DIALHOTHELP, DIALHOTLIST, DIALHOTON and
+DIALHOTOFF hold the names of the four commands.
+
+UPGRADING
+The installer keeps a copy of the old files in DIALHOT\BACKUP and merges
+your DIALHOT.MSG edits into the new DIALHOT.MSG.  Zip users: copy
+C:\BBSV10\DIALHOT.MSG to C:\BBSV10\DIALHOT\OLD.MSG before unzipping, then
+run in C:\BBSV10:
+    DIALHOT\DIALMRG DIALHOT\OLD.MSG DIALHOT.MSG DIALHOT.MSG
+From HotKeys 2.6: its control keys and personal keys (DIALHOT.DAT) are not
+taken over, so set them again.  DIALHOT leaves that file alone.
+
+UNINSTALL
+Run C:\BBSV10\DIALHOT\DIALUNIN.EXE with the BBS shut down, then remove the
+module page from the Menu Tree.
+
+TESTING
+Every build first runs the full test suite: the key engine on a stand-in
+for the BBS's communications library with millions of random keys, and the
+real module on a stand-in BBS with menus, games, forms, hangups, missing
+rights and disk trouble.
+
+SOURCES
+    The Major BBS v10 module SDK and Server Developer's Guide
+      https://github.com/TheMajorBBS/MBBS-v10-module-SDK
+    GSBL Windows Programmer's Guide (btuchi, chiinp, chious, btuxlt)
+
+CREDITS
+    Richard Iglar            DialSoft HotKeys 1.0 to 2.6 (1996-1997)
+    Marc (Dialsoft)          idea and design
+    Claude (Anthropic AI)    version 3: code, builds and tests
