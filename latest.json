@@ -1,14 +1,14 @@
 {
   "name": "DIALHOT",
   "description": "HotKeys: one key types a whole command on The Major BBS v10",
-  "version": "3.0.1",
-  "tag": "DIALHOT-v3.0.1",
-  "published": "2026-12-25",
-  "setup": "https://github.com/Dialsoft/dialhot-releases/releases/download/DIALHOT-v3.0.1/DIALHOT-v3.0.1-Setup.exe",
-  "setup_size": 342047,
-  "zip": "https://github.com/Dialsoft/dialhot-releases/releases/download/DIALHOT-v3.0.1/DIALHOT-v3.0.1.zip",
-  "zip_size": 71390,
-  "release": "https://github.com/Dialsoft/dialhot-releases/releases/tag/DIALHOT-v3.0.1",
+  "version": "3.0.2",
+  "tag": "DIALHOT-v3.0.2",
+  "published": "2026-12-26",
+  "setup": "https://github.com/Dialsoft/dialhot-releases/releases/download/DIALHOT-v3.0.2/DIALHOT-v3.0.2-Setup.exe",
+  "setup_size": 342194,
+  "zip": "https://github.com/Dialsoft/dialhot-releases/releases/download/DIALHOT-v3.0.2/DIALHOT-v3.0.2.zip",
+  "zip_size": 71609,
+  "release": "https://github.com/Dialsoft/dialhot-releases/releases/tag/DIALHOT-v3.0.2",
   "notes": "https://raw.githubusercontent.com/Dialsoft/dialhot-releases/main/RELEASE_NOTES.md",
   "install": "https://raw.githubusercontent.com/Dialsoft/dialhot-releases/main/INSTALL.TXT"
 }
