@@ -7,6 +7,18 @@
 Newest first. Each `## vX.Y.Z` section becomes a GitHub release (zip + Setup.exe)
 and is shipped inside the package as DIALHOT\DIALHOT.RLN.
 
+## v3.0.2 (2026-12-26) Forms open
+
+> Personal keys, control keys and settings no longer lock up the caller who opens them
+
+Fixed
+- **P** (personal HotKeys), **K** (control keys) and **S** (settings) locked up
+  the channel: the form never came and no key was taken any more. The BBS locks
+  the keyboard until a form has been sent, and HotKeys forgot to send it. 3.0.1
+  has this fault.
+
+Nothing else has changed. Your settings and data stay as they are.
+
 ## v3.0.1 (2026-12-25) HotKeys for The Major BBS v10
 
 > The 1997 HotKeys, written again for v10
